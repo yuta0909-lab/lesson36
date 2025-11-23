@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>カート一覧</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1>カート一覧</h1>
+
+    <div th:if="${success}" class="success">
+        <p th:text="${success}"></p>
+    </div>
+    <div th:if="${error}" class="error">
+        <p th:text="${error}"></p>
+    </div>
+
+    <div th:if="${cartItems.isEmpty()}">
+        <p>カートに登録された商品はありません。</p>
+    </div>
+
+    <div th:unless="${cartItems.isEmpty()}">
+        <table>
+            <thead>
+                <tr>
+                    <th>商品名</th>
+                    <th>画像</th>
+                    <th>価格</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${cartItems}">
+                    <td>
+                        <a th:href="@{/products/{id}(id=${item.product.id})}" th:text="${item.product.name}">商品名</a>
+                    </td>
+                    <td>
+                        <img th:src="${item.product.imageUrl}" alt="商品画像" width="100"/>
+                    </td>
+                    <td th:text="${item.product.price}">1000</td>
+                    <td>
+                        <form th:action="@{/cart/remove/{id}(id=${item.id})}" method="post">
+                            <button type="submit" class="btn btn-danger">カートから削除</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div>
+            <h2>合計金額: <span th:text="${totalPrice}">0</span> 円</h2>
+        </div>
+
+        <div>
+            <form th:action="@{/cart/purchase}" method="post">
+                <button type="submit" class="btn btn-success">購入する</button>
+            </form>
+        </div>
+    </div>
+
+    <p><a th:href="@{/}">トップページへ戻る</a></p>
+</body>
+</html>
